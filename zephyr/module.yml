@@ -7,5 +7,3 @@ build:
   settings:
     # Folder containing a "dts" folder (. = root)
     dts_root: .
-    # Folder containing a "snippets" folder (. = root)
-    snippet_root:  .
