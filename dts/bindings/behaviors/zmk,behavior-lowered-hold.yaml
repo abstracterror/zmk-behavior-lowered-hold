@@ -1,0 +1,7 @@
+description: Lowered Hold Behavior
+compatible: "zmk,behavior-lowered-hold"
+include: one_param.yaml
+properties:
+  layer:
+    type: int
+    required: false

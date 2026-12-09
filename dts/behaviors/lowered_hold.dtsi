@@ -1,0 +1,23 @@
+/*
+ * Copyright (c) 2020 The ZMK Contributors
+ * Copyright (c) 2026 drew@abstracterror.com
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+
+#include <dt-bindings/zmk/behaviors.h>
+
+/ {
+    behaviors {
+#if ZMK_BEHAVIOR_OMIT(LOWERED_HOLD)
+        /omit-if-no-ref/
+#endif
+        lh: lowered_hold {
+            compatible = "zmk,behavior-lowered-hold";
+            #binding-cells = <1>;
+            display-name = "Lowered Hold";
+        };
+    };
+};
+

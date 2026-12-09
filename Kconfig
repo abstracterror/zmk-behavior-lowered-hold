@@ -1,0 +1,4 @@
+config ZMK_BEHAVIOR_LOWERED_HOLD
+    bool
+    default y
+    depends on DTK_HAS_ZMK_BEHAVIOR_LOWERED_HOLD_ENABLED
