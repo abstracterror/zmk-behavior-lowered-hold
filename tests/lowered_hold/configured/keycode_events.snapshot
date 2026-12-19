@@ -1,0 +1,18 @@
+layer_changed: layer 2 state 1
+layer_changed: layer 1 state 1
+lowered_hold_pressed: position 3 keycode 0x700E3
+lowered_hold_pressed: deactivating layer 2 (config)
+layer_changed: layer 2 state 0
+kp_pressed: usage_page 0x07 keycode 0xE3 implicit_mods 0x00 explicit_mods 0x00
+kp_pressed: usage_page 0x07 keycode 0x06 implicit_mods 0x00 explicit_mods 0x00
+kp_released: usage_page 0x07 keycode 0x06 implicit_mods 0x00 explicit_mods 0x00
+kp_pressed: usage_page 0x07 keycode 0x07 implicit_mods 0x00 explicit_mods 0x00
+kp_released: usage_page 0x07 keycode 0x07 implicit_mods 0x00 explicit_mods 0x00
+lowered_hold_released: position 3 keycode 0x700E3
+kp_released: usage_page 0x07 keycode 0xE3 implicit_mods 0x00 explicit_mods 0x00
+lowered_hold_released: reactivating layer 2
+layer_changed: layer 2 state 1
+kp_pressed: usage_page 0x07 keycode 0x06 implicit_mods 0x00 explicit_mods 0x00
+kp_released: usage_page 0x07 keycode 0x06 implicit_mods 0x00 explicit_mods 0x00
+kp_pressed: usage_page 0x07 keycode 0x08 implicit_mods 0x00 explicit_mods 0x00
+kp_released: usage_page 0x07 keycode 0x08 implicit_mods 0x00 explicit_mods 0x00

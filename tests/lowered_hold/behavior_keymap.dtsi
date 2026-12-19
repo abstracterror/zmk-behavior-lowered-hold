@@ -1,0 +1,43 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+
+/ {
+    behaviors {
+        lh_current: lh_current {
+            compatible = "zmk,behavior-lowered-hold";
+            #binding-cells = <1>;
+        };
+
+        lh_layer_2: lh_layer_2 {
+            compatible = "zmk,behavior-lowered-hold";
+            #binding-cells = <1>;
+            layer = <2>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+                &kp A               &kp B
+                &tog 1              &tog 2
+            >;
+        };
+
+        layer_one {
+            bindings = <
+                &kp C               &kp D
+                &lh_current LCTRL   &lh_layer_2 LGUI
+            >;
+        };
+
+        layer_two {
+            bindings = <
+                &trans              &kp E
+                &trans              &trans
+            >;
+        };
+    };
+};

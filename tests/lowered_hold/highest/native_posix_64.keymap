@@ -1,0 +1,83 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+
+// The indirect case, where the binding neither appears directly within the
+// keymap, nor has a layer configured explicitly in the behaviour; the highest
+// active layer is deactivated.
+
+/ {
+    behaviors {
+        lh: lowered_hold {
+            compatible = "zmk,behavior-lowered-hold";
+            #binding-cells = <1>;
+        };
+
+        lmt: lowered_mod_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&lh>, <&kp>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+                &kp A               &kp B
+                &tog 1              &tog 2
+            >;
+        };
+
+        layer_one {
+            bindings = <
+                &kp C               &kp D
+                &lmt LCTRL F        &none
+            >;
+        };
+
+        layer_two {
+            bindings = <
+                &trans              &kp E
+                &trans              &trans
+            >;
+        };
+    };
+};
+
+&kscan {
+    events = <
+        // activate layer 2
+        ZMK_MOCK_PRESS(1, 1, 10)
+        ZMK_MOCK_RELEASE(1, 1, 10)
+
+        // activate layer 1
+        ZMK_MOCK_PRESS(1, 0, 10)
+        ZMK_MOCK_RELEASE(1, 0, 10)
+
+        // lowered hold (holds LCTRL and deactivates highest active layer)
+        ZMK_MOCK_PRESS(1, 0, 10)
+
+        // tap position 0, giving key from layer 1
+        ZMK_MOCK_PRESS(0, 0, 10)
+        ZMK_MOCK_RELEASE(0, 0, 10)
+
+        // tap position 1, giving key from layer 1
+        ZMK_MOCK_PRESS(0, 1, 10)
+        ZMK_MOCK_RELEASE(0, 1, 10)
+
+        // release lowered hold (releases LCTRL and reactivates layer)
+        ZMK_MOCK_RELEASE(1, 0, 10)
+
+        // tap position 0, giving key from layer 1
+        ZMK_MOCK_PRESS(0, 0, 10)
+        ZMK_MOCK_RELEASE(0, 0, 10)
+
+        // tap position 1, giving key from layer 2
+        ZMK_MOCK_PRESS(0, 1, 10)
+        ZMK_MOCK_RELEASE(0, 1, 10)
+    >;
+};

@@ -57,17 +57,26 @@ static int on_lowered_hold_binding_pressed(struct zmk_behavior_binding *binding,
     const struct behavior_lowered_hold_config *cfg = dev->config;
     struct behavior_lowered_hold_data *data = dev->data;
 
-    zmk_keymap_layer_id_t layer = cfg->layer == 0 ? event.layer : cfg->layer;
-
-    if (layer == 0) {
+    zmk_keymap_layer_id_t layer;
+    if (cfg->layer != 0) {
+        LOG_DBG("deactivating layer %d (config)", cfg->layer);
+        layer = cfg->layer;
+    } else if (event.layer != 0) {
+        LOG_DBG("deactivating layer %d (event)", event.layer);
+        layer = event.layer;
+    } else {
         zmk_keymap_layer_index_t index = zmk_keymap_highest_layer_active();
         layer = zmk_keymap_layer_index_to_id(index);
+        if (layer == 0) {
+            LOG_WRN("no layer found to deactivate");
+        } else {
+            LOG_DBG("deactivating layer %d (highest)", layer);
+        }
     }
 
     data->layer = layer;
 
     if (layer > 0) {
-        LOG_DBG("deactivating layer %d", layer);
         int ret = zmk_keymap_layer_deactivate(layer);
         if (ret != 0) {
             return ret;

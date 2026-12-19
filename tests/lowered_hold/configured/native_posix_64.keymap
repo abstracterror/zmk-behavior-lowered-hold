@@ -1,0 +1,37 @@
+#include "../behavior_keymap.dtsi"
+
+// The case in which the layer to deactivate is configured in the behaviour.
+
+&kscan {
+    events = <
+        // activate layer 2
+        ZMK_MOCK_PRESS(1, 1, 10)
+        ZMK_MOCK_RELEASE(1, 1, 10)
+
+        // activate layer 1
+        ZMK_MOCK_PRESS(1, 0, 10)
+        ZMK_MOCK_RELEASE(1, 0, 10)
+
+        // lowered hold (holds LGUI and deactivates layer in behavior)
+        ZMK_MOCK_PRESS(1, 1, 10)
+
+        // tap position 0, giving key from layer 1
+        ZMK_MOCK_PRESS(0, 0, 10)
+        ZMK_MOCK_RELEASE(0, 0, 10)
+
+        // tap position 1, giving key from layer 1
+        ZMK_MOCK_PRESS(0, 1, 10)
+        ZMK_MOCK_RELEASE(0, 1, 10)
+
+        // release lowered hold (releases LCTRL and reactivates layer)
+        ZMK_MOCK_RELEASE(1, 1, 10)
+
+        // tap position 0, giving key from layer 1
+        ZMK_MOCK_PRESS(0, 0, 10)
+        ZMK_MOCK_RELEASE(0, 0, 10)
+
+        // tap position 1, giving key from layer 2
+        ZMK_MOCK_PRESS(0, 1, 10)
+        ZMK_MOCK_RELEASE(0, 1, 10)
+    >;
+};
